@@ -1,0 +1,4 @@
+const prompts=[["政策觀察員","有哪些已公開的政策承諾？如何區分提案、核定、執行及完成？"],["理性公民","有哪些完整發言、日期與原始文件可供核對？不同時間的說法是否有政策背景差異？"],["財政研究室","相關政策的預算編列、審議與實際支出資料在哪裡？"],["民生觀察者","如何衡量相關政策對民眾生活成本、公共服務與不同族群的影響？"],["法治筆記","此職務的法定權責是什麼？有哪些程序、法案或決議可供查閱？"],["外交觀察站","哪些公開外交或安全議題屬於此職務的權責？有哪些正式文件可核對？"],["世代研究員","相關政策是否有不同年齡群體的影響資料？如何比較短期與長期成效？"],["公共監督者","可以透過哪些公開資料查閱政策進度、問責程序及更正資訊？"]]
+export default function CivicGuide({person}){
+ return <section className="panel"><div className="eyebrow">AI CIVIC GUIDE / 議題導讀</div><h2>{person.name}｜公共討論提問</h2><p className="muted">以下是站方 AI 依不同議題角度整理的通用查閱問題，不是對此人的事實指控、評價、真人發言或民意統計。問題是否適用，應依實際職務與官方資料判斷。</p>{prompts.map(([name,question])=><article className="record" key={name}><div className="between"><strong>{name}</strong><span className="tag">AI 導讀</span></div><p>{question}</p></article>)}{person.source_url?.startsWith('https://')&&<p><a href={person.source_url} target="_blank" rel="noopener noreferrer">查閱人物公開資料 ↗</a></p>}</section>
+}
