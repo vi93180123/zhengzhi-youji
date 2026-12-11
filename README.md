@@ -17,3 +17,6 @@ No AI verification or poll aggregation is enabled; do not represent manual revie
 Public directory is server-rendered using the anonymous Supabase key. The database migration supabase_evidence_and_members.sql requires verified email, protects private interactions, requires manual evidence score >=3 before event publication and adds owner withdrawal. The administrator reviews seed official drafts individually. User follows are private bookmarks; automatic external notifications remain disabled.
 AI_REVIEW_ENABLED=true, AI_GATEWAY_API_KEY (server only), and AI_REVIEW_MODEL are required for the optional admin-only public-excerpt review endpoint. Enable only after budget and provider terms review; never enter private data. The endpoint does not independently retrieve or verify the web.
 NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true only after Google OAuth provider and redirect URLs configured in Supabase. Configure production SMTP and allowed redirect URLs before public signup. Assign site_role=admin in trusted app_metadata to the owner's explicitly confirmed registered account, enroll MFA. Do not expose keys or grant arbitrary users admin access.
+
+## 更新
+政黨依本站收錄人物數排序；新增來源式政見進度、企業合作意願與每日新聞查核流程。啟用外部服務請參考 [正式營運設定](docs/launch-setup.md)。
