@@ -1,0 +1,7 @@
+import {useState} from 'react'
+const risk=/貪污|收賄|行賄|洗錢|詐騙|犯罪|性侵|殺人|黑道|通緝|家住|身分證|電話號碼|住址|手機號碼|爆料/
+export default function EvidencePanel({submission,session}){const [first,setFirst]=useState(''),[second,setSecond]=useState(''),[result,setResult]=useState(''),[busy,setBusy]=useState(false)
+ const flagged=risk.test([submission.title,submission.body].join(' '))
+ async function run(){setBusy(true);setResult('');try{const r=await fetch('/api/evidence-review',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({id:submission.id,first,second})});const d=await r.json();setResult(r.ok?d.report:d.error||'無法完成 AI 輔助審核。')}catch{setResult('查核服務暫時無法使用。')}finally{setBusy(false)}}
+ return <details className="note"><summary>證據檢查與 AI 輔助</summary><p>{flagged?'文字初篩：涉及可能的重大指控或個資，請優先人工檢視。':'文字初篩：未命中指定詞彙；不代表已查證或安全。'}</p><p>原始來源：{submission.source_url?'有提交連結，尚需人工核對。':'沒有提交連結。'} 不得將文字初篩當成真實性判定。</p><p className="muted">AI 功能需要管理員核對並貼上已公開、不含私人資料的原始摘錄。未授權模型時不會呼叫付費 API；AI 不會自動發布內容。</p><label>來源一摘錄<textarea maxLength={4000} value={first} onChange={e=>setFirst(e.target.value)}/></label><label>獨立來源二摘錄（選填）<textarea maxLength={4000} value={second} onChange={e=>setSecond(e.target.value)}/></label><button type="button" disabled={busy||!first.trim()} onClick={run}>{busy?'分析中…':'執行 AI 證據輔助分析'}</button>{result&&<p className="pre" role="status">{result}</p>}</details>
+}
