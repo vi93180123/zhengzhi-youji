@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import {useEffect,useState} from 'react'
 import {supabase} from '../lib/supabaseClient'
+import logoRegistry from '../public/party-logos.generated.json'
 const normal=s=>String(s||'').replace(/台/g,'臺').toLowerCase()
 const independent=s=>String(s||'').startsWith('無黨籍')
 const personParty=(p,selected)=>selected==='unclassified'?!p.party:selected==='independent'?independent(p.party):normal(p.party)===normal(selected)
-function PartyLogo({p}){const [failed,setFailed]=useState(false);return <div className="partyLogo">{p.logo_url&&!failed?<img src={p.logo_url} alt={p.name+'登記黨徽'} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<div className="partyLetter"><b>{p.name.slice(0,2)}</b><small>文字識別</small></div>}</div>}
+function PartyLogo({p}){const [failed,setFailed]=useState(false);const logo=logoRegistry[p.name]||p.logo_url;return <div className="partyLogo">{logo&&!failed?<img src={logo} alt={p.name+'登記黨徽'} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<div className="partyLetter"><b>{p.name.slice(0,2)}</b><small>文字識別</small></div>}</div>}
 const order=['總統','副總統','縣市首長','立法委員','縣市議員','鄉鎮市長','政黨負責人','其他政治人物']
 const group=p=>p.office_type||'其他政治人物'
 function PersonCard({p}){return <Link href={{pathname:'/',query:{person:p.id}}} className="personCard"><div className="between"><span className="eyebrow">{p.region||p.office_type}</span><span className="arrow">↗</span></div><div className="personName"><span className="miniAvatar">{p.name.slice(0,1)}</span><div><h3>{p.name}</h3><p>{p.current_title||p.office_type}</p></div></div><span className="tag">{p.office_status||'資料待補'}</span>{p.monitoring_enabled&&<span className="tag">重點追蹤範圍</span>}<p className="muted">{p.party_basis||'黨籍待核對'}</p></Link>}
@@ -12,7 +13,7 @@ export default function PartyDirectory({parties,people,loading,error,selected,ev
  const [query,setQuery]=useState(''),[role,setRole]=useState('');useEffect(()=>{setQuery('');setRole('')},[selected])
  const directory=[...parties,{name:'無黨籍／未經政黨推薦',registry_no:'independent',official_source:'https://web.cec.gov.tw/'},{name:'政黨資料待核對',registry_no:'unclassified',official_source:'https://party.moi.gov.tw/'}];
  const party=directory.find(p=>p.registry_no===selected||String(p.registry_no)===selected||p.name===selected)
- const canonical=party?.registry_no==='independent'?'independent':party?.registry_no==='unclassified'?'unclassified':party?.name||selected
+ const canonical=independent(selected)||party?.registry_no==='independent'?'independent':party?.registry_no==='unclassified'?'unclassified':party?.name||selected
  const isSelected=!!selected
  const roster=people.filter(p=>personParty(p,canonical))
  const filtered=roster.filter(p=>(!role||group(p)===role)&&normal([p.name,p.current_title,p.region,p.office_type].join(' ')).includes(normal(query)))
