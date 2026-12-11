@@ -36,3 +36,16 @@ body{background:#090a0d;color:var(--ink);font-family:Arial,"Noto Sans TC","Micro
 @media(max-width:1050px){.newsPageLayout{grid-template-columns:minmax(0,1fr) minmax(220px,265px);gap:15px}.likeBoard{padding:14px}.newsPageLayout .newsCards{grid-template-columns:1fr}}
 @media(max-width:780px){.newsPageLayout{display:flex;flex-direction:column;gap:20px}.newsPageLayout .newsDesk,.likeRail{width:100%}.likeRail{position:static}.newsPageLayout .newsCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.newsPageLayout .newsCards{grid-template-columns:1fr}}
+
+/* Civic identity, editorial advertising space and responsive layout */
+.civicBrand{display:flex!important;align-items:center;flex-shrink:0}
+.civicBrand img{width:220px;height:auto;max-width:100%;object-fit:contain;display:block}
+.adPlacement{border:1px solid #333944;border-radius:9px;background:#12151a;overflow:hidden;margin:18px 0;min-width:0;padding:12px;color:#aeb5c0}
+.adLabel{font-size:10px;letter-spacing:.12em;color:#aab1bc;text-align:center;margin:0 0 8px}
+.adMock{min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px dashed #404550;border-radius:5px;background:#11141a;font-size:13px;text-align:center;padding:14px}
+.adMock small{color:#8d96a4;font-size:11px}
+.adPlacement-feed{grid-column:1/-1;margin:0;background:#101318;border-radius:0;border-width:1px 0}
+.adPlacement-feed .adMock{min-height:90px}
+.adPlacement-rail{margin-top:18px}
+@media(max-width:780px){.civicBrand img{width:185px}.adPlacement-rail .adMock{min-height:90px}}
+@media(max-width:560px){.civicBrand img{width:168px}.adPlacement{padding:9px}}

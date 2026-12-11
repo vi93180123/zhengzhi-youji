@@ -1,0 +1,4 @@
+import Link from 'next/link'
+import Brand from '../components/Brand'
+import Seo from '../components/Seo'
+export default function About(){return <><Seo title="關於政治有跡｜編輯與查核原則" description="獨立公共紀錄、資料來源、AI整理與人工審核的說明。" path="/about"/><header className="top"><nav className="nav"><Brand/><Link href="/">返回首頁</Link></nav></header><main className="wrap"><section className="hero"><div className="eyebrow">ABOUT THE PLATFORM</div><h1>關於政治有跡</h1><p>公開資料有來源、政策有脈絡、討論有依據。</p></section><section className="panel rules"><h2>我們提供什麼</h2><p>政治有跡是獨立試行中的公共紀錄與政治人物資料查閱平台。歷史檔案依官方公開資料整理，保留文件日期及原文連結；AI 摘要和導讀有明確標示，並非真人留言或已人工查核的紀錄。</p><h2>編輯與審核</h2><p>所有政治立場適用相同資料標準。提案、核定、執行與完成須區分；司法進度須區分調查、起訴、審理及定讞。未經驗證的指控不公開。媒體投稿與政治人物事件經人工審核後方可公開。</p><h2>獨立與更正</h2><p>本站不以贊助決定紀錄排序、審核或刪除。讀者可使用人物頁的更正、回應與檢舉功能提出可核對的資料。站內點讚不是民意調查。</p><p><Link href="/?view=rules">平台守則</Link> · <Link href="/privacy">隱私與廣告說明</Link> · <Link href="/support">自願支持</Link></p></section></main></>}
